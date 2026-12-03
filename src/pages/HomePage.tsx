@@ -1,476 +1,405 @@
+import { useState } from "react";
 import { Link } from "react-router-dom";
-import { ArrowRight, Globe, Users, ExternalLink, AlertTriangle, ChevronRight, Activity, ShieldCheck } from "lucide-react";
-import { useState, useEffect } from "react";
-import { Button } from "@/components/ui/button";
+import { ArrowRight, Learn, Write, Photos, Place } from "@/components/icons";
 import { Layout } from "@/components/layout/Layout";
-import { useScrollReveal } from "@/hooks/useScrollReveal";
-import { cn } from "@/lib/utils";
-import { ParticleBackground } from "@/components/ui/ParticleBackground";
-import { GlassCard } from "@/components/ui/GlassCard";
-import { ParallaxSection } from "@/components/ui/ParallaxSection";
-import ungaImage from "@/assets/unga-summit.jpg";
-import lpWhiteFlyer from "@/assets/lp-white.png";
-import founderProfile from "@/assets/founder-headshot.png";
-import sdsnLogo from "@/assets/sdsn-logo.png";
-import nextGenLogo from "@/assets/nextgen-zimbabwe-logo.png";
+import { HeroDemo } from "@/components/site/HeroDemo";
+import { Reveal } from "@/components/motion/Reveal";
+import { Faq } from "@/components/site/Faq";
+import { PartnerMarquee } from "@/components/site/PartnerMarquee";
+import { CtaBand } from "@/components/site/CtaBand";
+import { CONTACT_EMAIL } from "@/content/site";
+import { frameworkSteps } from "@/content/framework";
+import unStiGroup from "@/assets/un_sti_group.png";
+import unStiMeeting from "@/assets/un_sti_meeting.png";
+import unStiPortrait from "@/assets/un_sti_portrait.png";
+import ungaGroup from "@/assets/unga-group.png";
+import ungaPerson from "@/assets/unga-person.png";
+import ungaPanel from "@/assets/unga-panel.jpg";
+import ungaSummit from "@/assets/unga-summit.jpg";
+import kietAudience from "@/assets/kiet-audience.png";
+import kietInauguration from "@/assets/kiet-inauguration.png";
+import kietVeritas from "@/assets/kiet-veritas.png";
+import kietVirtual from "@/assets/kiet-virtual.png";
 
-// Reusable animated section component
-const RevealSection = ({ children, className, delay = 0 }: { children: React.ReactNode, className?: string, delay?: number }) => {
-  const { ref, isVisible } = useScrollReveal(0.1);
+
+const faqs = [
+  {
+    q: "What is TruthInTech?",
+    a: "TruthInTech is a youth-led 501(c)(3) nonprofit working at the intersection of AI ethics, public policy, and education. We educate communities, develop practical AI policy frameworks, and bring youth perspectives into the forums where AI governance is decided.",
+  },
+  {
+    q: "What is the TRANSPARENT Standard?",
+    a: (
+      <>
+        An 11-part policy framework for examining and advancing ethical AI governance, from Truth and Representation to Equity and Trust.{" "}
+        <Link to="/framework" className="link-accent">Read the framework</Link>.
+      </>
+    ),
+  },
+  {
+    q: "How do I audit an AI system in my own community?",
+    a: (
+      <>
+        Use our action plan. It walks you through seven steps, from mapping one real system to proposing improvements, on a 30, 60 and 90 day timeline, and drafts the letter for you.{" "}
+        <Link to="/framework/action" className="link-accent">Open the action plan</Link>.
+      </>
+    ),
+  },
+  {
+    q: "Do I need a legal or technical background?",
+    a: "No. The action plan was written for students. Every step has instructions, examples, and a template, and the letter it drafts uses plain, formal language an institution is expected to answer.",
+  },
+  {
+    q: "Where does TruthInTech work?",
+    a: "Our programs, chapters and partnerships span 20+ countries, including the United States, India, France, Belgium, Kenya, Zimbabwe, and Jamaica.",
+  },
+  {
+    q: "Can my school or organization partner with you?",
+    a: (
+      <>
+        Yes. We work with academic institutions, civil society organizations, and international bodies. Email{" "}
+        <a href={`mailto:${CONTACT_EMAIL}`} className="link-accent">{CONTACT_EMAIL}</a> and tell us what you have in mind.
+      </>
+    ),
+  },
+];
+
+/* ------------------------------------------------------------------ */
+
+function Hero() {
   return (
-    <div
-      ref={ref}
-      className={cn("reveal-hidden", isVisible && "reveal-visible", className)}
-      style={{ transitionDelay: `${delay}ms` }}
-    >
-      {children}
-    </div>
-  );
-};
+    <section className="relative flex flex-col items-center overflow-hidden pb-6 lg:pb-0">
+      {/* sky, painting, and Cluely's radial fade to the page */}
+      <div aria-hidden="true" className="absolute inset-0" style={{ background: "linear-gradient(180deg, var(--sky-0) 0px, var(--sky-1) 100px, var(--sky-2) 250px, var(--sky-3) 380px, var(--sky-4) 470px, hsl(var(--background)) 900px)" }} />
+      <div
+        aria-hidden="true"
+        className="absolute left-1/2 top-[250px] aspect-[2400/1271] w-[1000px] -translate-x-1/2 bg-cover bg-top sm:top-[270px] sm:w-[1200px] lg:top-[268px] lg:w-[max(1380px,96%)]"
+        style={{
+          backgroundImage: "image-set(url(/art/hodler-morning-1400.jpg) 1x, url(/art/hodler-morning-2400.jpg) 2x)",
+          WebkitMaskImage: "linear-gradient(180deg, transparent 0%, transparent 15%, #000 23%, #000 45%, transparent 70%)",
+          maskImage: "linear-gradient(180deg, transparent 0%, transparent 15%, #000 23%, #000 45%, transparent 70%)",
+          filter: "var(--art-filter)",
+        }}
+      />
+      {/* low sun on the horizon, right of center (Cluely's sits at x 77%, y 455) */}
+      <div aria-hidden="true" className="absolute left-[76.7%] top-[455px] hidden h-[340px] w-[340px] -translate-x-1/2 -translate-y-1/2 rounded-full sm:block dark:opacity-25" style={{ background: "radial-gradient(circle, #ffffff 0%, #ffffff 15.5%, rgba(255,255,255,0.85) 17.5%, rgba(255,252,240,0.45) 30%, rgba(255,255,255,0.12) 50%, rgba(255,255,255,0) 70%)" }} />
+      <div aria-hidden="true" className="absolute inset-x-0 top-[440px] h-[60px] dark:opacity-20" style={{ background: "radial-gradient(45% 50% at 70% 50%, rgba(255,255,255,0.9) 0%, rgba(255,255,255,0) 100%)" }} />
+      <div aria-hidden="true" className="absolute inset-0" style={{ background: "radial-gradient(87.76% 87.72% at 50% 9.2%, rgba(255,255,255,0) 41.36%, hsl(var(--background)) 71.93%)" }} />
 
-// Typing Title Component
-const TypingTitle = () => {
-  const [text1, setText1] = useState("");
-  const [text2, setText2] = useState("");
-  const [showCursor, setShowCursor] = useState(true);
-  const [isTypingFirst, setIsTypingFirst] = useState(true);
-
-  useEffect(() => {
-    const fullText1 = "Truth";
-    const fullText2 = "InTech";
-    let timeout: NodeJS.Timeout;
-
-    const typeWriter = (index: number, isFirstPart: boolean) => {
-      if (isFirstPart) {
-        if (index <= fullText1.length) {
-          setText1(fullText1.slice(0, index));
-          timeout = setTimeout(() => typeWriter(index + 1, true), 60);
-        } else {
-          setIsTypingFirst(false);
-          timeout = setTimeout(() => typeWriter(1, false), 60);
-        }
-      } else {
-        if (index <= fullText2.length) {
-          setText2(fullText2.slice(0, index));
-          timeout = setTimeout(() => typeWriter(index + 1, false), 60);
-        } else {
-          setTimeout(() => setShowCursor(false), 3000);
-        }
-      }
-    };
-
-    timeout = setTimeout(() => typeWriter(1, true), 200);
-
-    return () => clearTimeout(timeout);
-  }, []);
-
-  return (
-    <h1 className="text-6xl md:text-8xl lg:text-9xl font-bold tracking-tighter leading-[0.9] text-white min-h-[1.1em]">
-      {text1}
-      <span className="text-transparent bg-clip-text bg-gradient-to-r from-primary via-emerald-400 to-blue-500">
-        {text2}
-      </span>
-      <span className={cn("inline-block w-2 md:w-3 lg:w-4 h-[0.8em] bg-primary ml-1 align-middle animate-pulse", !showCursor && "opacity-0 transition-opacity duration-1000")}></span>
-    </h1>
-  );
-};
-
-// Tabs Component for Statistics
-const StatTabs = () => {
-  const [activeTab, setActiveTab] = useState(0);
-  const stats = [
-    {
-      title: "Youth Demand Action",
-      percentage: "80%",
-      source: "Time Magazine / Center for Youth and AI (2024)",
-      icon: Users,
-      color: "text-emerald-500",
-      content: "US teens believe that lawmakers should address the dangers of AI through legislation, ranking the risk of AI ahead of issues such as climate change and inequality."
-    },
-    {
-      title: "Global Regulation Gap",
-      percentage: "43%",
-      source: "Statista (2025)",
-      icon: Globe,
-      color: "text-blue-500",
-      content: "Only a minority of countries believe current AI regulation is adequate. Legal frameworks are failing to keep pace with the rapid development of generative technologies."
-    },
-    {
-      title: "Declining Public Trust",
-      percentage: "Low",
-      source: "Stanford AI Index (2025)",
-      icon: AlertTriangle,
-      color: "text-amber-500",
-      content: "Public concern about the risks of AI has grown tremendously, with trust in AI fairness and freedom from discrimination declining sharply across demographics."
-    }
-  ];
-
-  return (
-    <GlassCard className="w-full max-w-5xl mx-auto backdrop-blur-xl border-white/5">
-      <div className="flex border-b border-white/5 overflow-x-auto scrollbar-hide">
-        {stats.map((stat, idx) => (
-          <button
-            key={idx}
-            onClick={() => setActiveTab(idx)}
-            className={cn(
-              "flex-1 px-8 py-6 text-sm font-bold uppercase tracking-widest transition-all duration-300 whitespace-nowrap",
-              activeTab === idx
-                ? "bg-white/5 text-white border-b-2 border-primary"
-                : "text-muted-foreground hover:bg-white/5 hover:text-white border-b-2 border-transparent"
-            )}
-          >
-            {stat.title}
-          </button>
-        ))}
+      <div className="relative flex w-full flex-col items-center px-5 pt-[108px] text-center lg:pt-32">
+        <h1 className="font-serif text-[52px] font-medium leading-[0.96] tracking-[-1px] text-white [text-shadow:0_1px_24px_rgba(20,60,130,0.18)] sm:text-[68px] lg:text-[80px]">
+          Youth holding
+          <br />
+          AI accountable
+        </h1>
+        <div aria-hidden="true" className="mt-5 h-px w-[260px] bg-[linear-gradient(90deg,rgba(255,255,255,0),rgba(255,255,255,0.55),rgba(255,255,255,0))] sm:w-[420px]" />
+        <p className="hero-sub mt-5 max-w-[560px] text-[17px] font-medium leading-[1.4] tracking-[-0.38px] text-white sm:text-[19px]">
+          A youth-led nonprofit teaching communities how AI decides, and writing the rules that hold it to account
+        </p>
+        <div className="hero-cta mt-8">
+          <Link to="/framework" className="btn btn-primary">
+            Explore the framework
+          </Link>
+        </div>
       </div>
-      <div className="p-10 md:p-14 min-h-[350px] flex flex-col justify-center relative bg-black/20">
-        {stats.map((stat, idx) => (
-          <div key={idx} className={cn("transition-all duration-700 absolute inset-0 p-10 md:p-14 flex flex-col justify-center", activeTab === idx ? "opacity-100 translate-x-0 relative" : "opacity-0 translate-x-8 absolute pointer-events-none")}>
-            <div className="flex flex-col md:flex-row md:items-center justify-between gap-6 mb-8">
-              <div className="flex items-center gap-4">
-                <div className={cn("p-4 rounded-xl bg-white/5 border border-white/5", stat.color)}>
-                  <stat.icon className="h-8 w-8" />
-                </div>
-                <div className="h-12 w-px bg-white/10 hidden md:block" />
-                <div className="text-sm font-mono text-muted-foreground tracking-wide uppercase">
-                  CONFIDENCE LEVEL: {stat.title === "Declining Public Trust" ? "CRITICAL" : "HIGH"}
-                </div>
+
+      <div className="relative mt-14 w-full px-3 [perspective:800px] sm:px-5 lg:mt-[72px] lg:px-8">
+        <div className="mx-auto flex max-w-6xl justify-center">
+          <HeroDemo />
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function Rule() {
+  return <div className="rule" aria-hidden="true" />;
+}
+
+function InlinePill({ icon: Icon, children, tone = "light" }: { icon: typeof Learn; children: string; tone?: "light" | "dark" }) {
+  return (
+    <span
+      className={
+        "mx-1 inline-flex translate-y-[-2px] items-center gap-1.5 rounded-full px-2.5 py-0.5 align-middle " +
+        (tone === "light" ? "bg-white/25 ring-1 ring-inset ring-white/40" : "bg-white text-ink shadow-[0_1px_2px_rgba(25,25,29,0.06)] ring-1 ring-[rgb(var(--line)/0.06)] dark:bg-white/10 dark:text-ink")
+      }
+    >
+      <Icon className="h-[0.8em] w-[0.8em]" aria-hidden="true" />
+      {children}
+    </span>
+  );
+}
+
+function HowItWorks() {
+  const reach = [
+    ["6,000+", "people reached"],
+    ["20+", "countries"],
+    ["3", "UN forums"],
+  ];
+  return (
+    <section className="container-x flex flex-col gap-11 py-16 md:py-24">
+      <Reveal>
+        <h2 className="title">How TruthInTech holds AI to account</h2>
+      </Reveal>
+      <div className="grid gap-6 lg:grid-cols-2 lg:gap-7">
+        <Reveal y={40} className="card-blue relative flex flex-col overflow-hidden p-7 lg:p-8 xl:p-10">
+          <h3 className="text-[24px] font-medium leading-[1.25] tracking-[-0.5px] sm:text-[28px]">
+            Youth <InlinePill icon={Learn}>learn</InlinePill> how AI decides for them
+          </h3>
+          <p className="mt-4 max-w-[480px] text-[17px] leading-[1.5] text-white/90 sm:text-[18px]">
+            Workshops and school programs that show communities where automated systems already shape their lives.
+          </p>
+          <dl className="mt-7 grid grid-cols-3 divide-x divide-white/20 rounded-[16px] bg-white/10 py-4 ring-1 ring-inset ring-white/20">
+            {reach.map(([n, l]) => (
+              <div key={l} className="px-4 text-center">
+                <dt className="sr-only">{l}</dt>
+                <dd className="text-[28px] font-medium leading-none tracking-[-1px] text-white tabular sm:text-[34px]">{n}</dd>
+                <dd className="mt-1.5 text-[13px] text-white/75">{l}</dd>
               </div>
-              <div className={cn("text-7xl font-black font-mono tracking-tighter", stat.color)}>
-                {stat.percentage}
+            ))}
+          </dl>
+          <div className="mt-4 grid min-h-[240px] flex-1 grid-cols-3 grid-rows-2 gap-2.5">
+            {[
+              { src: ungaPanel, label: "UNGA80 week, New York", cls: "col-span-2 row-span-2" },
+              { src: kietInauguration, label: "Off-Grid Hackathon, KIET", cls: "" },
+              { src: kietVeritas, label: "Student showcase, KIET", cls: "" },
+            ].map((p) => (
+              <figure key={p.label} className={"relative overflow-hidden rounded-[14px] ring-1 ring-white/25 " + p.cls}>
+                <img src={p.src} alt={p.label} loading="lazy" className="absolute inset-0 h-full w-full object-cover" />
+                <figcaption className="absolute inset-x-0 bottom-0 truncate bg-gradient-to-t from-black/55 to-transparent px-2.5 pb-2 pt-6 text-[12px] text-white">{p.label}</figcaption>
+              </figure>
+            ))}
+          </div>
+        </Reveal>
+
+        <Reveal y={40} delay={90} className="card-soft relative flex flex-col overflow-hidden p-7 lg:p-8 xl:p-10">
+          <h3 className="text-[24px] font-medium leading-[1.25] tracking-[-0.5px] text-[#263043] dark:text-ink sm:text-[28px]">
+            When a system fails them, youth <InlinePill icon={Write} tone="dark">write</InlinePill> the fix
+          </h3>
+          <p className="mt-4 max-w-[480px] text-[17px] leading-[1.5] text-sub sm:text-[18px]">
+            The action plan turns a concern into a formal letter an institution is expected to answer.
+          </p>
+
+          <div className="mt-auto pt-8">
+            <div className="rounded-[18px] bg-white p-5 shadow-[0_24px_48px_-24px_rgba(40,55,110,0.45),0_0_0_1px_rgba(25,25,29,0.05)] dark:bg-[#14171f] dark:shadow-none dark:ring-1 dark:ring-white/10">
+              <div className="flex items-center justify-between gap-3">
+                <p className="text-[11px] tracking-[0.08em] text-sub">STEP 05 · REQUEST LETTER</p>
+                <span className="rounded-full bg-lav px-2 py-0.5 text-[11px] text-ink-soft dark:bg-white/10">Template</span>
               </div>
+              <p className="mt-3 font-serif text-[22px] font-medium leading-[1.2] text-ink">Request for an impact assessment</p>
+              <p className="mt-2 text-[13.5px] leading-[1.7] text-ink-soft">
+                Our team recently concluded an initial, systematic review of the outcomes produced by{" "}
+                <mark className="rounded-[3px] bg-[#fff0b3] px-0.5 text-ink dark:bg-[#5a4a10] dark:text-white">Automated exam flags</mark>. We request documentation of the vendor-supplied disparate impact assessments, and a brief meeting with your office.
+              </p>
+              <ol className="mt-4 grid grid-cols-3 gap-2 border-t border-[rgb(var(--line)/0.08)] pt-4 text-[12px]" aria-label="What the letter is built from">
+                {["Map the system", "Assess impact", "Engage"].map((t, i) => (
+                  <li key={t} className="flex items-center gap-1.5 text-ink-soft">
+                    <span className="flex h-5 w-5 items-center justify-center rounded-full bg-lav text-[10px] text-ink tabular dark:bg-white/10">{[1, 2, 5][i]}</span>
+                    {t}
+                  </li>
+                ))}
+              </ol>
             </div>
-            <blockquote className="text-xl md:text-2xl font-light leading-relaxed text-white/90 mb-8 max-w-3xl">
-              "{stat.content}"
-            </blockquote>
-            <div className="flex items-center gap-2 text-xs font-bold text-muted-foreground tracking-widest uppercase">
-              <Activity className="w-4 h-4 text-primary" />
-              Source: {stat.source}
+            <Link to="/framework/action#step-5" className="btn btn-secondary mt-5">
+              Open the letter template <ArrowRight className="h-4 w-4" />
+            </Link>
+          </div>
+        </Reveal>
+      </div>
+    </section>
+  );
+}
+
+const forums = [
+  {
+    id: "sti",
+    name: "UN STI Forum",
+    where: "United Nations, New York · 2026",
+    body: "High-level multilateral discussions on AI governance, digital infrastructure, and the SDGs.",
+    photos: [
+      { src: unStiGroup, alt: "The TruthInTech delegation at the UN Science, Technology and Innovation Forum 2026", pos: "object-[50%_40%]" },
+      { src: unStiMeeting, alt: "A multilateral working session at the UN STI Forum" },
+      { src: unStiPortrait, alt: "Long Nguyen in the UN STI Forum assembly hall", pos: "object-[50%_30%]" },
+    ],
+  },
+  {
+    id: "unga",
+    name: "UNGA80 Assembly Week",
+    where: "UN General Assembly, New York",
+    body: "Youth AI perspectives at Columbia, the UN SDSN, Cornell, and Deloitte's Climate Week.",
+    photos: [
+      { src: ungaGroup, alt: "Youth delegates with the Sustainable Development Goals during UNGA80 week" },
+      { src: ungaPerson, alt: "Long Nguyen at Foreign Policy's Future of AI and Tech event", pos: "object-top" },
+      { src: ungaSummit, alt: "TruthInTech at Deloitte's Horizons Climate Week 2025 in New York" },
+    ],
+  },
+  {
+    id: "kiet",
+    name: "Off-Grid Hackathon",
+    where: "KIET University, India",
+    body: "Mentorship and technical workshops for 2,000+ university students.",
+    photos: [
+      { src: kietAudience, alt: "Students at TruthInTech's session at KIET University" },
+      { src: kietInauguration, alt: "Inauguration ceremony of the Off-Grid Hackathon at KIET" },
+      { src: kietVirtual, alt: "A virtual mentorship session with hackathon teams" },
+    ],
+  },
+];
+
+function FromTheUn() {
+  const [active, setActive] = useState(0);
+  const f = forums[active];
+  const onKey = (e: React.KeyboardEvent) => {
+    if (e.key !== "ArrowDown" && e.key !== "ArrowUp" && e.key !== "ArrowRight" && e.key !== "ArrowLeft") return;
+    e.preventDefault();
+    const next = (active + (e.key === "ArrowDown" || e.key === "ArrowRight" ? 1 : -1) + forums.length) % forums.length;
+    setActive(next);
+    document.getElementById(`forum-tab-${forums[next].id}`)?.focus();
+  };
+  return (
+    <section id="impact" className="container-x scroll-mt-24 py-16 md:py-24">
+      <Reveal className="flex flex-col items-center text-center">
+        <h2 className="title">From the UN to the classroom</h2>
+        <p className="subline mt-3 max-w-[560px]">Where TruthInTech has shown up, and what we brought with us.</p>
+      </Reveal>
+
+      <Reveal y={40} className="card-lav mt-12 grid gap-4 p-3 sm:p-4 lg:mt-16 lg:grid-cols-[minmax(300px,380px)_1fr] lg:gap-5 lg:p-5">
+        <div className="flex flex-col">
+          <div role="tablist" aria-label="Events" aria-orientation="vertical" className="flex flex-col gap-1.5" onKeyDown={onKey}>
+            {forums.map((x, i) => (
+              <button
+                key={x.id}
+                id={`forum-tab-${x.id}`}
+                role="tab"
+                type="button"
+                aria-selected={i === active}
+                aria-controls="forum-panel"
+                tabIndex={i === active ? 0 : -1}
+                onClick={() => setActive(i)}
+                className={
+                  "rounded-[16px] p-4 text-left transition-[background-color,box-shadow] duration-200 sm:p-5 " +
+                  (i === active
+                    ? "bg-white shadow-[0_12px_28px_-16px_rgba(40,55,110,0.45),0_0_0_1px_rgba(25,25,29,0.05)] dark:bg-white/10 dark:shadow-none"
+                    : "hover:bg-white/50 dark:hover:bg-white/5")
+                }
+              >
+                <span className="flex items-center gap-1.5 text-[13px] text-sub">
+                  <Place className="h-3.5 w-3.5" aria-hidden="true" /> {x.where}
+                </span>
+                <span className="mt-1.5 block text-[19px] font-medium tracking-[-0.4px] text-ink">{x.name}</span>
+                <span className={"mt-1.5 block text-[15px] leading-[1.5] text-sub " + (i === active ? "" : "hidden lg:block lg:opacity-70")}>{x.body}</span>
+              </button>
+            ))}
+          </div>
+          <Link to="/impact" className="btn btn-secondary mt-4 self-start lg:mt-auto">
+            See our impact <ArrowRight className="h-4 w-4" />
+          </Link>
+        </div>
+
+        <div id="forum-panel" role="tabpanel" aria-labelledby={`forum-tab-${f.id}`} className="overflow-hidden rounded-[16px] bg-white shadow-[0_20px_40px_-24px_rgba(40,55,110,0.5)] ring-1 ring-black/5 dark:bg-[#12151d] dark:ring-white/10">
+          <div className="flex h-9 items-center gap-1.5 border-b border-[rgb(var(--line)/0.07)] px-3.5">
+            <span className="h-2.5 w-2.5 rounded-full bg-[#ff5f57]" />
+            <span className="h-2.5 w-2.5 rounded-full bg-[#febc2e]" />
+            <span className="h-2.5 w-2.5 rounded-full bg-[#28c840]" />
+            <span className="ml-3 flex min-w-0 items-center gap-1.5 truncate text-[12px] text-sub">
+              <Photos className="h-3.5 w-3.5 shrink-0" aria-hidden="true" /> {f.name} · {f.where}
+            </span>
+          </div>
+          <div key={f.id} className="forum-photos grid h-[320px] grid-cols-[1.4fr_1fr] gap-1.5 p-1.5 sm:h-[460px] lg:h-[500px]">
+            <img src={f.photos[0].src} alt={f.photos[0].alt} className={"h-full min-h-0 w-full rounded-[10px] object-cover " + (f.photos[0].pos ?? "")} />
+            <div className="grid min-h-0 grid-rows-2 gap-1.5">
+              {f.photos.slice(1).map((p) => (
+                <img key={p.alt} src={p.src} alt={p.alt} className={"h-full min-h-0 w-full rounded-[10px] object-cover " + (p.pos ?? "")} />
+              ))}
             </div>
           </div>
-        ))}
-      </div>
-    </GlassCard>
-  );
-};
+        </div>
+      </Reveal>
 
+      <Reveal className="mt-14 flex flex-col items-center text-center">
+        <p className="text-[13px] text-sub">In partnership and dialogue with</p>
+      </Reveal>
+      <div className="mt-5">
+        <PartnerMarquee />
+      </div>
+    </section>
+  );
+}
+
+function Standard() {
+  const stats = [
+    { n: "11", unit: "", title: "Principles", body: "Each letter of TRANSPARENT is a commitment we hold governments, companies, and ourselves to." },
+    { n: "7", unit: "steps", title: "Action plan", body: "Map, assess, translate, analyze, engage, propose, and sustain. One real system at a time." },
+    { n: "90", unit: "days", title: "From concern to change", body: "Built for students, not lobbyists. No legal background required." },
+  ];
+  return (
+    <section className="container-x py-16 md:py-24">
+      <div className="grid items-stretch gap-10 lg:grid-cols-2 lg:gap-16">
+        <Reveal y={20} className="card-lav order-2 flex items-center justify-center p-5 sm:p-10 lg:order-1 lg:p-12">
+          <div className="w-full max-w-[500px] rounded-[20px] bg-white p-6 shadow-[0_24px_48px_-24px_rgba(60,80,150,0.5),0_0_0_6px_rgba(255,255,255,0.5)] sm:p-7 dark:bg-[#14171f] dark:shadow-none dark:ring-1 dark:ring-white/10">
+            <p className="text-[12px] text-sub">Policy framework · 11 principles</p>
+            <p className="mt-1.5 text-[24px] font-medium leading-tight tracking-[-0.6px] text-ink">The TRANSPARENT Standard</p>
+            <ol className="mt-5 grid grid-cols-1 gap-x-6 border-t border-[rgb(var(--line)/0.08)] pt-4 sm:grid-cols-2">
+              {frameworkSteps.map((s, i) => (
+                <li key={i} className="flex items-baseline gap-3 border-b border-[rgb(var(--line)/0.06)] py-2.5 text-[14px]">
+                  <span className="w-4 font-serif text-[18px] font-medium leading-none text-blue">{s.letter}</span>
+                  <span className="text-ink-soft">{s.title}</span>
+                </li>
+              ))}
+              <li className="flex items-center py-2.5">
+                <Link to="/framework" className="link-accent inline-flex items-center gap-1 text-[14px]">
+                  Read all 11 <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+                </Link>
+              </li>
+            </ol>
+          </div>
+        </Reveal>
+
+        <div className="order-1 flex flex-col lg:order-2">
+          <Reveal>
+            <h2 className="title title-md">Built to be used, not admired</h2>
+          </Reveal>
+          <dl className="mt-6 lg:mt-8">
+            {stats.map((s, i) => (
+              <Reveal key={s.title} delay={i * 80} className="grid grid-cols-[96px_1fr] items-baseline gap-5 border-b border-[rgb(var(--line)/0.08)] py-6 sm:grid-cols-[150px_1fr]">
+                <dt className="text-[44px] font-medium leading-none tracking-[-1.8px] text-ink tabular sm:text-[52px]">
+                  {s.n}
+                  {s.unit && <span className="ml-1 text-[18px] tracking-[-0.4px] text-sub sm:text-[20px]">{s.unit}</span>}
+                </dt>
+                <dd>
+                  <p className="text-[20px] font-medium leading-tight tracking-[-0.5px] text-ink sm:text-[22px]">{s.title}</p>
+                  <p className="mt-1.5 text-[15px] leading-[1.6] text-sub sm:text-[16px]">{s.body}</p>
+                </dd>
+              </Reveal>
+            ))}
+          </dl>
+          <Reveal className="mt-8 flex flex-wrap gap-3">
+            <Link to="/framework" className="btn btn-primary">
+              Read the standard
+            </Link>
+            <Link to="/framework/action" className="btn btn-secondary">
+              Open the action plan <ArrowRight className="h-4 w-4" />
+            </Link>
+          </Reveal>
+        </div>
+      </div>
+    </section>
+  );
+}
 
 export default function HomePage() {
   return (
-    <Layout>
-      
-
-      {/* Hero Section */}
-      <section className="relative min-h-[100vh] flex items-center justify-center overflow-hidden bg-background">
-        <ParticleBackground />
-
-        {/* Parallax Background Elements */}
-        <div className="absolute inset-0 overflow-hidden pointer-events-none">
-          <ParallaxSection speed={0.2} className="absolute top-[10%] right-[5%] w-[60vw] h-[60vw] bg-primary/5 rounded-full blur-[150px] opacity-40 mix-blend-screen" />
-          <ParallaxSection speed={-0.2} className="absolute bottom-[0%] left-[-10%] w-[50vw] h-[50vw] bg-blue-600/5 rounded-full blur-[120px] opacity-40 mix-blend-screen" />
-        </div>
-
-        <div className="relative section-container z-10 flex flex-col items-center pt-20">
-          <div className="max-w-6xl mx-auto text-center space-y-12">
-            <RevealSection>
-              <div className="inline-flex items-center gap-3 px-5 py-2.5 rounded-full bg-white/5 border border-white/10 backdrop-blur-md transition-all hover:bg-white/10 hover:border-white/20">
-                <span className="relative flex h-2.5 w-2.5">
-                  <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-primary opacity-75"></span>
-                  <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-primary"></span>
-                </span>
-                <span className="text-xs font-bold tracking-[0.2em] uppercase text-white/80">
-                  Global Policy Initiative
-                </span>
-              </div>
-            </RevealSection>
-
-            <RevealSection delay={200}>
-              <TypingTitle />
-            </RevealSection>
-
-            <RevealSection delay={400}>
-              <p className="text-xl md:text-2xl text-muted-foreground max-w-3xl mx-auto leading-relaxed font-light">
-                TruthInTech is a youth-led 501(c)(3) nonprofit educating communities, developing practical AI policy frameworks, and advancing evidence-based solutions for more <span className="text-primary font-medium">transparent, accountable, and trustworthy technology</span>.
-              </p>
-            </RevealSection>
-
-            <RevealSection delay={500} className="w-full mt-10">
-              <div className="flex flex-col items-center gap-6 opacity-80 hover:opacity-100 transition-opacity duration-500">
-                <p className="text-[10px] uppercase tracking-[0.3em] text-muted-foreground transition-colors text-center w-full">Global Partners</p>
-                <div className="w-full max-w-4xl mx-auto overflow-hidden relative flex">
-                  {/* Left/Right fading gradients for smooth transition */}
-                  <div className="absolute inset-y-0 left-0 w-20 bg-gradient-to-r from-background to-transparent z-10 pointer-events-none"></div>
-                  <div className="absolute inset-y-0 right-0 w-20 bg-gradient-to-l from-background to-transparent z-10 pointer-events-none"></div>
-
-                  {/* Marquee Track */}
-                  <div className="flex w-max animate-marquee">
-                    {[1, 2].map((group) => (
-                      <div key={group} className="flex gap-16 md:gap-20 items-center shrink-0 pr-16 md:pr-20">
-                        <img src={sdsnLogo} alt="UN SDSN" className="h-14 md:h-16 w-auto brightness-110 object-contain" />
-                        <img src={nextGenLogo} alt="NextGen Zimbabwe" className="h-14 md:h-16 w-auto brightness-110 object-contain hover:scale-105 transition-transform" />
-                        <img src="/logo-1.png" alt="Partner Logo" className="h-14 md:h-16 w-auto brightness-110 object-contain" />
-                        <img src="/logo-2.png" alt="Partner Logo" className="h-14 md:h-16 w-auto brightness-110 object-contain" />
-                        <img src="/logo-3.png" alt="Partner Logo" className="h-14 md:h-16 w-auto brightness-110 object-contain" />
-                        <img src="/logo-4.png" alt="Aethereal" className="h-14 md:h-16 w-auto brightness-110 object-contain" />
-                      </div>
-                    ))}
-                  </div>
-                </div>
-              </div>
-            </RevealSection>
-
-            <RevealSection delay={550} className="w-full flex flex-col items-center mt-12 group px-4">
-              <div className="w-full max-w-[75%] md:max-w-3xl overflow-hidden rounded-2xl shadow-[0_4px_20px_rgba(0,0,0,0.3)] border border-white/5 transition-transform duration-700 hover:scale-[1.02] bg-black/40 relative z-20">
-                <div className="aspect-video relative w-full">
-                  <iframe
-                    className="absolute inset-0 w-full h-full"
-                    src="https://drive.google.com/file/d/1NjRac572gtpQdSa_rBJ4erZfDdkcNfv2/preview"
-                    allow="autoplay"
-                    allowFullScreen
-                    title="TruthInTech Overview"
-                  />
-                </div>
-              </div>
-              <p className="text-sm text-muted-foreground mt-5 font-light tracking-wide">
-                Inside TruthInTech: Youth, Policy, and AI Accountability
-              </p>
-            </RevealSection>
-
-            <RevealSection delay={600} className="flex flex-col sm:flex-row items-center justify-center gap-6 pt-10">
-              <Button size="xl" className="h-14 px-10 rounded-full text-base font-bold bg-white text-black hover:bg-white/90 shadow-[0_0_20px_rgba(255,255,255,0.2)] transition-all hover:scale-105" asChild>
-                <Link to="/framework">
-                  Explore Framework <ArrowRight className="ml-2 w-4 h-4" />
-                </Link>
-              </Button>
-              <Button variant="outline" size="xl" className="h-14 px-10 rounded-full text-base font-bold border-white/10 bg-white/5 text-white hover:bg-white/10 backdrop-blur-sm" asChild>
-                <Link to="/events"> Summit Schedule </Link>
-              </Button>
-            </RevealSection>
-          </div>
-        </div>
-
-        {/* Scroll Indicator */}
-        <div className="absolute bottom-10 left-1/2 -translate-x-1/2 animate-bounce opacity-50">
-          <div className="w-1 h-16 rounded-full bg-gradient-to-b from-white/0 via-white/20 to-white/0" />
-        </div>
-      </section>
-
-      {/* The Urgency (Statistics) */}
-      <section className="section-padding relative overflow-hidden bg-[#0a0a0a]">
-        {/* Background Gradients */}
-        <div className="absolute top-0 left-0 w-full h-px bg-gradient-to-r from-transparent via-white/10 to-transparent" />
-        <div className="absolute top-[20%] right-[-10%] w-[600px] h-[600px] bg-blue-500/5 rounded-full blur-[120px]" />
-
-        <div className="section-container relative z-10">
-          <RevealSection className="mb-20 text-center max-w-3xl mx-auto">
-            <h2 className="text-4xl md:text-6xl font-bold mb-6 tracking-tight">The Governance <span className="text-transparent bg-clip-text bg-gradient-to-r from-primary to-blue-500">Gap</span></h2>
-            <p className="text-muted-foreground text-lg md:text-xl font-light leading-relaxed">
-              We stand at a critical juncture. The window for effective, human-centric AI governance is closing as technology outpaces regulation.
-            </p>
-          </RevealSection>
-
-          <RevealSection delay={200}>
-            <StatTabs />
-          </RevealSection>
-        </div>
-      </section>
-
-      {/* Founder / About Section */}
-      <section className="section-padding relative overflow-hidden bg-background">
-        <div className="absolute inset-0 pointer-events-none">
-          <div className="absolute inset-0 bg-[linear-gradient(to_right,#80808008_1px,transparent_1px),linear-gradient(to_bottom,#80808008_1px,transparent_1px)] bg-[size:32px_32px] [mask-image:radial-gradient(ellipse_60%_50%_at_50%_0%,#000_70%,transparent_100%)]" />
-        </div>
-
-        <div className="section-container relative z-10">
-          <div className="grid lg:grid-cols-2 gap-20 items-center">
-
-            {/* Text Content */}
-            <div className="order-2 lg:order-1">
-              <RevealSection>
-                <div className="inline-block px-4 py-1.5 mb-8 border border-primary/20 rounded-full bg-primary/5 text-primary text-xs font-bold tracking-widest uppercase">
-                  From the Founder
-                </div>
-                <h2 className="text-4xl md:text-5xl font-bold text-white mb-8 leading-tight">
-                  Bridging the <br />
-                  <span className="text-transparent bg-clip-text bg-gradient-to-r from-white to-white/50">Generation Gap</span>
-                </h2>
-
-                <div className="prose prose-invert prose-lg text-muted-foreground/80 mb-10">
-                  <p className="mb-6 font-light text-xl text-white">
-                    "As a Youth Delegate, I witnessed a critical disconnect: technological acceleration vs. regulatory lethargy."
-                  </p>
-                  <p>
-                    TruthInTech was founded by <span className="text-white font-medium">Long Nguyen</span> to bridge this gap. Our advocacy is informed by direct participation in high-level global forums, bringing the youth perspective to tables where decisions are made.
-                  </p>
-                </div>
-
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-10">
-                  {[
-                    "Columbia University Forums",
-                    "Cornell Climate Week",
-                    "Deloitte Governance Summits",
-                    "UNGA 80 Science Summit"
-                  ].map((item, i) => (
-                    <GlassCard key={i} className="px-5 py-4 flex items-center gap-3 !bg-white/5 hover:!bg-white/10 md:text-sm">
-                      <ShieldCheck className="w-5 h-5 text-primary shrink-0" />
-                      <span className="text-white font-medium">{item}</span>
-                    </GlassCard>
-                  ))}
-                </div>
-
-                <div className="flex gap-4">
-                  <Button variant="outline" className="h-12 border-white/20 text-white hover:bg-white hover:text-black rounded-lg px-8 transition-colors" asChild>
-                    <a href="mailto:truthintech.1@gmail.com">Contact Founder</a>
-                  </Button>
-                  <Button variant="ghost" className="h-12 text-muted-foreground hover:text-white rounded-lg px-8" asChild>
-                    <a href="https://www.linkedin.com/in/long-nguyen4/" target="_blank" rel="noopener noreferrer">
-                      LinkedIn Profile <ExternalLink className="ml-2 w-4 h-4" />
-                    </a>
-                  </Button>
-                </div>
-              </RevealSection>
-            </div>
-
-            {/* Profile Picture */}
-            <div className="order-1 lg:order-2 flex justify-center lg:justify-end relative">
-              <ParallaxSection speed={0.1} className="relative z-10">
-                <div className="relative w-72 h-72 md:w-[450px] md:h-[450px] group">
-                  {/* Glowing backdrop */}
-                  <div className="absolute -inset-1 bg-gradient-to-tr from-primary to-blue-500 rounded-full opacity-20 blur-[50px] group-hover:opacity-40 transition-opacity duration-1000" />
-
-                  <div className="relative h-full w-full rounded-full border border-white/10 p-2 bg-black/40 backdrop-blur-sm">
-                    <img
-                      src={founderProfile}
-                      alt="Long Nguyen"
-                      className="w-full h-full object-cover rounded-full transition-all duration-700"
-                    />
-                  </div>
-
-                  {/* Floating Card */}
-                  <ParallaxSection speed={0.05} className="absolute -bottom-6 -left-6 z-20">
-                    <GlassCard className="p-6 !bg-black/80 !border-white/10 backdrop-blur-xl">
-                      <p className="text-xl font-bold text-white mb-1">Long Nguyen</p>
-                      <p className="text-xs text-primary uppercase tracking-widest font-bold">Founder & Youth Delegate</p>
-                    </GlassCard>
-                  </ParallaxSection>
-                </div>
-              </ParallaxSection>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Events Preview */}
-      <section className="section-padding bg-black border-t border-white/5 relative">
-        <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(16,185,129,0.05),transparent_70%)]" />
-
-        <div className="section-container relative z-10">
-          <RevealSection className="flex flex-col md:flex-row items-end justify-between mb-16 gap-6">
-            <div className="max-w-xl">
-              <h2 className="text-4xl md:text-5xl font-bold text-white mb-4">Key <span className="text-transparent bg-clip-text bg-gradient-to-r from-primary to-blue-500">Engagements</span></h2>
-              <p className="text-muted-foreground text-lg">Strategic international interventions and speaking roles.</p>
-            </div>
-            <Button variant="link" className="text-primary hover:text-primary/80 p-0 text-lg group" asChild>
-              <Link to="/events">
-                View Full Schedule <ChevronRight className="ml-2 w-5 h-5 transition-transform group-hover:translate-x-1" />
-              </Link>
-            </Button>
-          </RevealSection>
-
-          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
-            {/* Learning Planet */}
-            <RevealSection>
-              <GlassCard hoverEffect className="group h-full flex flex-col">
-                <div className="aspect-[4/3] overflow-hidden relative border-b border-white/5">
-                  <img src={lpWhiteFlyer} alt="Learning Planet Festival" className="object-cover w-full h-full transition-transform duration-700 group-hover:scale-110" />
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent" />
-                  <div className="absolute bottom-4 left-4 right-4">
-                    <span className="px-3 py-1 rounded-full bg-primary/20 text-primary text-[10px] font-bold uppercase tracking-widest backdrop-blur-md border border-primary/20">
-                      Paris, France
-                    </span>
-                  </div>
-                </div>
-                <div className="p-8 flex-1 flex flex-col">
-                  <h3 className="text-2xl font-bold text-white mb-3 group-hover:text-primary transition-colors">UNESCO Learning Planet</h3>
-                  <p className="text-muted-foreground text-sm mb-6 flex-1">
-                    Presenting "TruthInTech: Trust, Technology & Transparency" to a global audience of educators and policymakers.
-                  </p>
-                  <a href="https://www.learning-planet.org/event/truthintech-presents-tracking-the-times-trust-technology-and-transparency-in-tech/" target="_blank" rel="noopener noreferrer" className="inline-flex items-center text-sm font-bold text-white hover:text-primary transition-colors mt-auto">
-                    Event Details <ExternalLink className="ml-2 h-3 w-3" />
-                  </a>
-                </div>
-              </GlassCard>
-            </RevealSection>
-
-            {/* UNGA 80 */}
-            <RevealSection delay={200}>
-              <GlassCard hoverEffect className="group h-full flex flex-col">
-                <div className="aspect-[4/3] overflow-hidden relative border-b border-white/5">
-                  <img src={ungaImage} alt="UNGA 80 Summit" className="object-cover w-full h-full transition-transform duration-700 group-hover:scale-110 grayscale group-hover:grayscale-0" />
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent" />
-                  <div className="absolute bottom-4 left-4 right-4">
-                    <span className="px-3 py-1 rounded-full bg-blue-500/20 text-blue-400 text-[10px] font-bold uppercase tracking-widest backdrop-blur-md border border-blue-500/20">
-                      New York, USA
-                    </span>
-                  </div>
-                </div>
-                <div className="p-8 flex-1 flex flex-col">
-                  <h3 className="text-2xl font-bold text-white mb-3 group-hover:text-blue-400 transition-colors">UNGA 80 Summit</h3>
-                  <p className="text-muted-foreground text-sm mb-6 flex-1">
-                    Advocating for the "Pact for the Future" and youth inclusion in AI governance mechanisms at the United Nations.
-                  </p>
-                  <div className="inline-flex items-center text-sm font-bold text-muted-foreground mt-auto">
-                    <span className="w-2 h-2 rounded-full bg-emerald-500 mr-2 animate-pulse" /> Completed
-                  </div>
-                </div>
-              </GlassCard>
-            </RevealSection>
-
-            {/* EnviroCast */}
-            <RevealSection delay={400}>
-              <GlassCard hoverEffect className="group h-full flex flex-col bg-gradient-to-br from-[#0a0a1a] to-black">
-                <div className="aspect-[4/3] flex items-center justify-center relative border-b border-white/5 bg-indigo-950/20 group-hover:bg-indigo-950/30 transition-colors">
-                  <div className="w-24 h-24 rounded-full bg-indigo-500/10 flex items-center justify-center group-hover:scale-110 transition-transform duration-500 border border-indigo-500/20">
-                    <Globe className="w-10 h-10 text-indigo-400" />
-                  </div>
-                </div>
-                <div className="p-8 flex-1 flex flex-col text-center">
-                  <h3 className="text-2xl font-bold text-white mb-2">Geo EnviroCast</h3>
-                  <p className="text-indigo-300/60 text-xs uppercase tracking-widest font-bold mb-4">Partner Platform</p>
-                  <p className="text-muted-foreground text-sm mb-6 flex-1">
-                    Data-driven insights on environmental tech governance. A key resource for evidence-based policy making.
-                  </p>
-                  <Button variant="outline" className="w-full rounded-full border-indigo-500/30 text-indigo-300 hover:text-white hover:bg-indigo-500/20 mt-auto" asChild>
-                    <a href="https://geo.envirocast.org/" target="_blank" rel="noopener noreferrer">
-                      Launch Platform
-                    </a>
-                  </Button>
-                </div>
-              </GlassCard>
-            </RevealSection>
-          </div>
-        </div>
-      </section>
-
-      {/* Join Mission */}
-      <section className="py-32 text-center bg-background relative overflow-hidden">
-        <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(255,255,255,0.03),transparent_70%)]" />
-        <RevealSection>
-          <div className="max-w-4xl mx-auto px-6 relative z-10">
-            <h2 className="text-4xl md:text-7xl font-bold mb-8 text-white tracking-tighter">
-              Ready to <span className="text-transparent bg-clip-text bg-gradient-to-r from-primary to-emerald-300">Take Action?</span>
-            </h2>
-            <p className="text-xl text-muted-foreground mb-12 max-w-2xl mx-auto">
-              Join the movement for transparent, ethical, and human-centric technology governance.
-            </p>
-            <div className="flex flex-col sm:flex-row justify-center gap-6">
-              <a href="mailto:truthintech.1@gmail.com" className="inline-flex items-center justify-center h-16 px-12 rounded-full bg-white text-black font-bold text-lg hover:scale-105 transition-transform shadow-[0_0_40px_rgba(255,255,255,0.3)]">
-                Get in Touch
-              </a>
-            </div>
-          </div>
-        </RevealSection>
-      </section>
+    <Layout headerTone="white">
+      <Hero />
+      <Rule />
+      <HowItWorks />
+      <Rule />
+      <FromTheUn />
+      <Rule />
+      <Standard />
+      <Rule />
+      <Faq items={faqs} />
+      <CtaBand />
     </Layout>
   );
 }

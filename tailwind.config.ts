@@ -1,4 +1,5 @@
 import type { Config } from "tailwindcss";
+import animate from "tailwindcss-animate";
 
 export default {
   darkMode: ["class"],
@@ -14,10 +15,19 @@ export default {
     },
     extend: {
       fontFamily: {
-        sans: ["Inter", "system-ui", "sans-serif"],
-        display: ["Inter", "system-ui", "sans-serif"], // Unified font family
+        sans: ['"Geist"', "ui-sans-serif", "system-ui", "sans-serif"],
+        serif: ['"EB Garamond"', "ui-serif", "Georgia", "serif"],
       },
       colors: {
+        fg: "hsl(var(--fg) / <alpha-value>)",
+        ink: "rgb(var(--ink) / <alpha-value>)",
+        "ink-soft": "rgb(var(--ink-soft) / <alpha-value>)",
+        sub: "rgb(var(--sub) / <alpha-value>)",
+        lav: "rgb(var(--lav) / <alpha-value>)",
+        "lav-2": "rgb(var(--lav-2) / <alpha-value>)",
+        blue: "rgb(var(--blue) / <alpha-value>)",
+        "fg-2": "hsl(var(--fg-2))",
+        "ink-2": "hsl(var(--ink-2))",
         border: "hsl(var(--border))",
         input: "hsl(var(--input))",
         ring: "hsl(var(--ring))",
@@ -50,16 +60,6 @@ export default {
         card: {
           DEFAULT: "hsl(var(--card))",
           foreground: "hsl(var(--card-foreground))",
-        },
-        navy: {
-          DEFAULT: "hsl(var(--navy))",
-          light: "hsl(var(--navy-light))",
-        },
-        // Mapped to new palette but kept for compatibility
-        cream: "hsl(var(--background))", 
-        gold: {
-          DEFAULT: "hsl(var(--accent))",
-          muted: "hsl(var(--muted))",
         },
         sidebar: {
           DEFAULT: "hsl(var(--sidebar-background))",
@@ -94,19 +94,16 @@ export default {
           from: { opacity: "0", transform: "translateY(20px)" },
           to: { opacity: "1", transform: "translateY(0)" },
         },
-        "marquee": {
-          from: { transform: "translateX(0)" },
-          to: { transform: "translateX(-50%)" },
-        },
+
       },
       animation: {
         "accordion-down": "accordion-down 0.2s ease-out",
         "accordion-up": "accordion-up 0.2s ease-out",
         "fade-in": "fade-in 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) forwards",
         "fade-in-up": "fade-in-up 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) forwards",
-        "marquee": "marquee 10s linear infinite",
+
       },
     },
   },
-  plugins: [require("tailwindcss-animate")],
+  plugins: [animate],
 } satisfies Config;

@@ -5,13 +5,25 @@
   <meta charset="UTF-8" />
   <link rel="icon" type="image/png" href="/favicon.png" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <!-- TODO: Set the document title to the name of your application -->
-  <title>TruthInTech</title>
+  <meta name="theme-color" content="#3e8fdc" />
+  <script>
+    // Light by default; dark only when the visitor chose it.
+    try { if (localStorage.getItem("tit-theme") === "dark") document.documentElement.classList.add("dark"); } catch (e) {}
+  </script>
+  <title>TruthInTech | Youth-led AI accountability</title>
   <meta name="description"
-    content="Promoting integrity in AI systems through education, policy, and global dialogue." />
+    content="TruthInTech is a youth-led 501(c)(3) nonprofit promoting integrity in AI systems through education, policy, and global dialogue." />
   <meta name="author" content="TruthInTech" />
 
-  <meta property="og:title" content="TruthInTech | Youth AI Governance" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="preload" as="image" href="/art/hodler-morning-1400.jpg" media="(max-width: 900px)" />
+  <link rel="preload" as="image" href="/art/hodler-morning-2400.jpg" media="(min-width: 901px)" />
+  <link
+    href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@500&family=Geist:wght@400;500;600&display=swap"
+    rel="stylesheet" />
+
+  <meta property="og:title" content="TruthInTech | Youth-led AI accountability" />
   <meta property="og:description"
     content="Promoting integrity in AI systems through education, policy, and global dialogue." />
   <meta property="og:type" content="website" />
